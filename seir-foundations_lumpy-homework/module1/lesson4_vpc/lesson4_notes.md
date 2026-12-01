@@ -63,6 +63,36 @@ The script printed:
 
 Then I changed public-b back to 10.182.2.0/24 and it printed PLAN OK again.
 
+### BAM_7.6 — Plan as code: create your Jira backlog with Python
+
+I created the space SEIR-NetCode_JasonCook (key SNJ) and ran `vpc_to_jira.py` from AWS CloudShell,
+next to `check_my_vpc.py` and my `.env`. I ran `--dry-run` first (1 Epic + 14 Tasks, nothing created),
+then `--verify` (Jira OK — space SNJ), then the real run once. It created epic SNJ-1 and tasks
+SNJ-2 through SNJ-15, and saved the keys in `vpc-jira-import.json`.
+
+**One subnet task the script created (SNJ-7, public-a):**
+
+    Tier: public.
+    CIDR: 10.182.1.0/24  Mask: 255.255.255.0
+    Total addresses: 256  AWS usable: 251
+    Usable range: 10.182.1.4 - 10.182.1.254
+    Auto-assign public IPv4: ON.
+    Pick the AZ from my network_architecture file. Done when the subnet exists with this CIDR and the right route table.
+
+I didn't do BAM_7.2, so I have no hand-typed task to compare it to. The script's numbers are
+calculated from my plan in `check_my_vpc.py`, so there are no typing mistakes, but it is missing
+the AZ (it tells me to look it up in my network_architecture file) and it doesn't set story points.
+
+**Where would I add AZs?** In the `build_items()` function. It builds the epic and every task
+description as plain dicts, before any Jira call, so that's where the AZ would go into each
+subnet task.
+
+**Why save `vpc-jira-import.json` after every ticket?** If Jira crashed right after SNJ-9, the
+rest of the script wouldn't finish. Because the file is saved after every ticket, it shows exactly
+how far the script got, which helps with troubleshooting. It also stops duplicates: the file
+already exists, so the run-once guard refuses to run again. If it only saved at the end, there
+would be no file, and a rerun would create SNJ-1 to SNJ-9 a second time.
+
 ### BAM_7.7 — Get ready for next week: runbook Steps 0–3
 
 **My Step 0 row:** Windows + Git Bash. I use a Bash terminal on Windows (MSYS2 UCRT64,

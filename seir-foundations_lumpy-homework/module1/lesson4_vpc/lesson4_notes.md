@@ -40,3 +40,39 @@ running (about 1–2 minutes).
 
 First, I terminated the EC2 instances, then I deleted the NAT gateway, and finally I deleted the VPC.
 I gave each step enough time to finish before moving on to the next one, so I didn't get any error messages.
+
+## BAM (extra credit)
+
+All BAM terminal work was done in AWS CloudShell (us-east-1), so there is no EC2 Instance ID.
+
+### BAM_7.1 — Check your math with Python
+
+**By hand, before running the script:**
+- public-a 10.182.1.0/24: 32 − 24 = 8 host bits → 2^8 = 256 total. Mask 255.255.255.0
+  (24 ones = 255.255.255, last octet 00000000 = 0). AWS usable: 256 − 5 = 251.
+- private1-a 10.182.11.0/24: same size, so mask 255.255.255.0 and 251 AWS usable.
+
+**Did the script agree?** Yes. The script showed mask 255.255.255.0 and 251 AWS usable
+for both, matching my hand math. Neither of us was wrong.
+
+**Breaking it on purpose:** I changed public-b to 10.182.1.0/24 (the same as public-a).
+The script printed:
+
+    PLAN FAILED:
+      - public-a 10.182.1.0/24 OVERLAPS public-b 10.182.1.0/24
+
+Then I changed public-b back to 10.182.2.0/24 and it printed PLAN OK again.
+
+### BAM_7.7 — Get ready for next week: runbook Steps 0–3
+
+**My Step 0 row:** Windows + Git Bash. I use a Bash terminal on Windows (MSYS2 UCRT64,
+which works the same way as Git Bash), not PowerShell, so it can run the .sh script.
+
+**Results:** aws-cli/2.39.6 (version 2), `aws sts get-caller-identity` showed my lab account,
+GNU bash 5.3.15 (newer than 4), and `bash -n create_balerica_vpc.sh` printed SYNTAX OK.
+I stopped after Step 3 and did not run the script.
+
+**Problems:** None. Everything ran fine in Saturday's class and again for this screenshot.
+There were no CRLF line-ending problems, since `bash -n` passed on the first try. The only
+message was a harmless "collided paths" warning when cloning, because Windows treats
+README.md and readme.md as the same file name.

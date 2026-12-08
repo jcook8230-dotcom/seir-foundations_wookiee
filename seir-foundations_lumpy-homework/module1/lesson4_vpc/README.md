@@ -2,7 +2,7 @@
 
 ## EC2 instance table (Section 5.4)
 
-| Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Private IPv4 | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
+| Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Public Host IP | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
 |----------|--------------|-----------|----|--------------------------------|--------------|--------|-------------|-----------------|------------|-------------|
 | A | 2026-11-30 | America/Chicago | us-east-1a | 10.182.1.0/24 | 10.182.1.48 | vpc-010a6a19cac771d3c | i-02efb0560276c314f | ec2-44-211-188-34.compute-1.amazonaws.com | `screenshots/public_subnet_a.jpg` | Yes |
 | B | 2026-11-30 | America/Chicago | us-east-1b | 10.182.2.0/24 | 10.182.2.77 | vpc-010a6a19cac771d3c | i-0bab83ec820735f97 | ec2-3-84-10-16.compute-1.amazonaws.com | `screenshots/public_subnet_b.jpg` | Yes |
@@ -34,7 +34,7 @@
 | Item | Requirement | Screenshot | Done? |
 |------|-------------|------------|-------|
 | BAM_7.1 | `check_my_vpc.py` prints `PLAN OK` for your plan; overlap test in notes | `screenshots/BAM_7.1.jpg` | Yes |
-| BAM_7.2 | Jira backlog: 1 epic, 1 story per tier, 1 task per resource, all with story points | `screenshots/BAM_7.2a.jpg`, `screenshots/BAM_7.2b.jpg` | No |
+| BAM_7.2 | Jira backlog: 1 epic, 1 story per tier, 1 task per resource, all with story points | `screenshots/BAM_7.2a.jpg`, `screenshots/BAM_7.2b.jpg` | Yes |
 | BAM_7.3 | Change request with seven headings, reviewed and approved by a classmate | `screenshots/BAM_7.3a.jpg`, `screenshots/BAM_7.3b.jpg` | No |
 | BAM_7.4 | Private tiers added to your Section 5 VPC; Resource map shows all 9 subnets; deleted afterwards | `screenshots/BAM_7.4.jpg` | No |
 | BAM_7.5 | Teardown ticket due 12/1, account checked, ticket Done | `screenshots/BAM_7.5.jpg` | Yes |

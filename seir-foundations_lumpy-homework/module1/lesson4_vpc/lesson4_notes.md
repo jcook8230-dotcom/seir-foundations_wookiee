@@ -63,6 +63,32 @@ The script printed:
 
 Then I changed public-b back to 10.182.2.0/24 and it printed PLAN OK again.
 
+### BAM_7.2 — Plan the build in Jira
+
+**Space:** SEIR-Net_JasonCook (key SEIR)
+
+| Key | Type | Summary | Story points |
+|-----|------|---------|--------------|
+| SEIR-1 | Epic | Build us-east-1 VPC (10.182.0.0/16) | — |
+| SEIR-2 | Story | As the public tier, I need 3 public subnets in 3 AZs so that users can reach the bank's website over HTTP on port 80 | 3 |
+| SEIR-3 | Story | As the application tier (Private1), I need 3 private subnets in 3 AZs so that the app keeps running on the other 2 AZs if one AZ goes down | 3 |
+| SEIR-4 | Story | As the database tier (Private2), I need 3 private subnets in 3 AZs so that the database has no internet route and sensitive data stays private | 3 |
+| SEIR-5 | Task | [Shared] VPC Jason_Cook-vpc — 10.182.0.0/16 | 1 |
+| SEIR-6 | Task | [Shared] Internet Gateway Jason_Cook-igw | 1 |
+| SEIR-7 | Task | [Public] Route table Jason_Cook-rtb-public | 2 |
+| SEIR-8 | Task | [Private] Route table Jason_Cook-rtb-private | 2 |
+| SEIR-9 | Task | [Public] Subnet public-a — 10.182.1.0/24 — us-east-1a | 1 |
+| SEIR-10 | Task | [Public] Subnet public-b — 10.182.2.0/24 — us-east-1b | 1 |
+| SEIR-11 | Task | [Public] Subnet public-c — 10.182.3.0/24 — us-east-1c | 1 |
+| SEIR-12 | Task | [Private1] Subnet private1-a — 10.182.11.0/24 — us-east-1a | 1 |
+| SEIR-13 | Task | [Private1] Subnet private1-b — 10.182.12.0/24 — us-east-1b | 1 |
+| SEIR-14 | Task | [Private1] Subnet private1-c — 10.182.13.0/24 — us-east-1c | 1 |
+| SEIR-15 | Task | [Private2] Subnet private2-a — 10.182.21.0/24 — us-east-1a | 1 |
+| SEIR-16 | Task | [Private2] Subnet private2-b — 10.182.22.0/24 — us-east-1b | 1 |
+| SEIR-17 | Task | [Private2] Subnet private2-c — 10.182.23.0/24 — us-east-1c | 1 |
+
+Total: 24 story points (9 in stories, 15 in tasks).
+
 ### BAM_7.6 — Plan as code: create your Jira backlog with Python
 
 I created the space SEIR-NetCode_JasonCook (key SNJ) and ran `vpc_to_jira.py` from AWS CloudShell,
@@ -79,9 +105,10 @@ SNJ-2 through SNJ-15, and saved the keys in `vpc-jira-import.json`.
     Auto-assign public IPv4: ON.
     Pick the AZ from my network_architecture file. Done when the subnet exists with this CIDR and the right route table.
 
-I didn't do BAM_7.2, so I have no hand-typed task to compare it to. The script's numbers are
-calculated from my plan in `check_my_vpc.py`, so there are no typing mistakes, but it is missing
-the AZ (it tells me to look it up in my network_architecture file) and it doesn't set story points.
+**Compared to my hand-typed task from BAM_7.2 (SEIR-9, public-a):** The script's numbers are
+calculated from my plan in `check_my_vpc.py`, so there are no typing mistakes. My hand-typed
+SEIR-9 has three things the script's task doesn't: the AZ (us-east-1a), the route table name
+(Jason_Cook-rtb-public), and a story point estimate.
 
 **Where would I add AZs?** In the `build_items()` function. It builds the epic and every task
 description as plain dicts, before any Jira call, so that's where the AZ would go into each

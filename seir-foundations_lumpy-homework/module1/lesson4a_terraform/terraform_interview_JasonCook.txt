@@ -1,0 +1,24 @@
+TERRAFORM INTERVIEW QUIZ — Jason Cook
+Spotter: TODO
+Teammates I worked with this week: TODO
+
+Q1: What is infrastructure as code, and what problem does Terraform solve that clicking in the AWS console doesn't?
+Answer: Infrastructure as code means I describe my cloud resources in code, in blocks inside .tf files, instead of clicking through the AWS console. In my homework I built the same 18-resource network 21 times with Terraform, and by the end each run took about 8 minutes, while building one VPC by hand in the console (BAM_7.4) was slower and I had to fix a wrong CIDR the console pre-filled. Terraform was faster and had less chance of mistakes, and terraform destroy deleted all 18 resources in one go. Because the .tf files can go in Git, a team gets history, review, and undo.
+Worked with: Solo
+Sources: Claude Code (Claude Opus 5.5), chat on 2026-12-21 (hints and a fill-in-the-blank outline; the answer is my own words)
+
+Q2: Walk me through IPAD: what do terraform init, plan, apply, and destroy each do? Which of them change real infrastructure?
+Answer: terraform init downloads the provider, allowing Terraform to work in the environment. You need to run init when you are setting up the folder, adding a new provider, or adding a new backend. plan shows the changes to the infrastructure but does not make any changes to the setup, so it is safe to run. apply makes the real changes to the infrastructure. destroy deletes the infrastructure, making it the other command that makes real changes. If you don't want to destroy the entire infrastructure, you can target your destroy.
+Worked with: Solo
+Sources: Claude Code (Claude Opus 5.5), chat on 2026-12-21 (feedback on my draft)
+
+Q3: What is a provider? Where is it configured in the class 5 files, and what does version = "~> 3.0" mean?
+Answer: A provider is a plugin that Terraform downloads during init, and it translates my .tf code into AWS API calls. In my code, source = "hashicorp/aws" points to that plugin. It is configured in the class5/0-Auth.tf file, where the provider block points to the eu-west-1 region (region = "eu-west-1"). version = "~> 3.0" means any newer version is allowed, but Terraform won't jump to the next major version; init installed version 3.76.1. Newer major versions like 4.0 can change how the resources work, causing conditions that could break my code.
+Worked with: Solo
+Sources: Claude Code (Claude Opus 5.5), chat on 2026-12-21 (feedback on my draft)
+
+Q4: What is Terraform state? What's in it, and why must it never go in a public Git repo?
+Answer: Terraform state is a record of what apply built. It maps each resource in your code, like aws_vpc.run01, to the real AWS ID, like vpc-0b5b819f28a30f099. The state file contains sensitive information like account numbers that should never be put into public repositories like GitHub, because that would open you up to data breaches and cyber attacks. Terraform needs the state file to know what VPCs exist. If the state was gone, plan would try to create everything again.
+Worked with: Solo
+Sources: Claude Code (Claude Opus 5.5), chat on 2026-12-21 (feedback on my draft)
+Doc link: https://developer.hashicorp.com/terraform/language/state

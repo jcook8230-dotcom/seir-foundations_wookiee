@@ -89,6 +89,22 @@ Then I changed public-b back to 10.182.2.0/24 and it printed PLAN OK again.
 
 Total: 24 story points (9 in stories, 15 in tasks).
 
+### BAM_7.3 — Change request, reviewed by a classmate
+
+**CR key:** SEIR-18 · **Reviewer:** Emonie Lewis (approved 2026-12-20)
+
+Emonie asked: "Will you have a NAT gateway for all subnets?" I answered that a NAT gateway would only ever be used by private subnets, but this build does not have any NAT gateways or Elastic IP addresses, so the private subnets only have the local route. The private subnets don't need to reach the internet, and a NAT gateway charges by the hour, so leaving it out keeps the design simpler and free.
+
+**CR I reviewed:** TODO — Emonie's CR not ready yet (as of 12/20).
+
+### BAM_7.4 — Private tiers + Resource map
+
+**VPC ID:** vpc-0b3e8f0b61c94ddcf (us-east-1, 10.182.0.0/16) — built 2026-12-20, then deleted
+
+**What was wrong or missing in my plan:** The console pre-filled each subnet's CIDR with `10.182.0.0/20`, which wasn't in my plan, so I replaced it with my own /24s (`10.182.1.0/24` and the others) and checked that each one showed 256 IPs. The Resource map also showed 3 route tables instead of the 2 in my plan, because AWS made the main route table automatically with the VPC.
+
+**How I deleted it:** I used **Delete VPC**, and the console showed a list of everything inside it (subnets, route tables, IGW) and deleted them all at once in a single step. AWS didn't refuse anything. This was quicker than the step-by-step rollback plan in my CR, but next time I would follow the CR's order so the rollback matches what was approved.
+
 ### BAM_7.6 — Plan as code: create your Jira backlog with Python
 
 I created the space SEIR-NetCode_JasonCook (key SNJ) and ran `vpc_to_jira.py` from AWS CloudShell,
